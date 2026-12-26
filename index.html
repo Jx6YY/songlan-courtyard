@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>松岚苑 · 青岚湖畔静养长住社区</title>
+  <meta name="description" content="松岚苑坐落于青岚湖南岸，面向渴望暂别喧嚣的独居者，提供独立起居空间、四季恒温降噪与全天候管家服务。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-stage="1" data-decay="0">
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div class="damp-stain-layer" aria-hidden="true"></div>
+  <div class="rot-crack-layer" id="rotCrackLayer" aria-hidden="true"></div>
+  <canvas id="chaosLinesCanvas" class="chaos-lines-canvas" aria-hidden="true"></canvas>
+  <div class="ghost-whispers-layer" id="ghostWhispersLayer" aria-hidden="true"></div>
+  <div class="vhs-tear-bar" id="vhsTearBar" aria-hidden="true"></div>
+  <div class="dread-vignette" id="dreadVignette" aria-hidden="true"></div>
+  <div class="cursor-ghost" id="cursorGhost" aria-hidden="true"></div>
+  <div class="phantom-cursor" id="phantomCursor1" aria-hidden="true">
+    <svg viewBox="0 0 18 24" width="16" height="22" fill="#E8D8D6" stroke="#0C0505" stroke-width="1.3"><path d="M1 1L1 19L5.5 14.5L9.5 22L12.5 20.5L8.5 13L15 13Z"/></svg>
+  </div>
+  <div class="phantom-cursor" id="phantomCursor2" aria-hidden="true">
+    <svg viewBox="0 0 18 24" width="14" height="20" fill="#D4746C" stroke="#0C0505" stroke-width="1.3"><path d="M1 1L1 19L5.5 14.5L9.5 22L12.5 20.5L8.5 13L15 13Z"/></svg>
+  </div>
+  <div class="hallucination-flash" id="hallucinationFlash" hidden aria-hidden="true"></div>
+  <div class="corrupt-popups" id="corruptPopups" aria-live="off"></div>
+  <div class="scroll-trap-flash" id="scrollTrapFlash" hidden aria-hidden="true">上面已经回不去了</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-wordmark" id="brandWordmark">松岚苑</a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#spaces" data-corrupt="已封闭">居住空间</a>
+        <a href="#sonar" data-corrupt="水下39人">湖畔水文</a>
+        <a href="#gallery" data-corrupt="别放大">暗房影集</a>
+        <a href="#acoustics" data-corrupt="墙里在敲">声学实测</a>
+        <a href="#cctv" data-corrupt="盯着你">安防实况</a>
+        <a href="#archives" data-corrupt="全死了">住户卷宗</a>
+        <a href="#intake" data-corrupt="签收304">入住适配</a>
+      </nav>
+      <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="切换环境音">
+        <svg class="sound-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3.5 7.5H6.5L10.5 4V16L6.5 12.5H3.5V7.5Z"></path>
+          <path class="sound-wave-on" d="M13.5 7.2C14.6 8.3 14.6 11.7 13.5 12.8M15.8 5.2C18 7.5 18 12.5 15.8 14.8"></path>
+          <path class="sound-wave-off" d="M13.5 7.5L17.5 12.5M17.5 7.5L13.5 12.5"></path>
+        </svg>
+        <span id="soundToggleLabel">开启环境音<span class="sound-hint-desktop">（推荐耳机）</span></span>
+      </button>
+    </div>
+    <div class="header-rot-drips" aria-hidden="true"></div>
+  </header>
+
+  <main id="pageMain">
+    <!-- CHAPTER 1: Serene Lakeside Sanctuary Hero -->
+    <section class="hero-section" id="hero" data-act="1">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-day.jpg" alt="清晨薄雾中的松岚苑湖畔静养建筑" class="hero-img hero-img-day" loading="eager">
+        <img src="assets/hero-dusk.jpg" alt="冷暗暮色中的松岚苑建筑与窗帘后的人影" class="hero-img hero-img-dusk" id="heroDuskImg" loading="eager">
+        <canvas id="heroAtmosphereCanvas" class="hero-canvas"></canvas>
+        <div class="hero-veil"></div>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-title" id="heroTitle">把日子还给安静</h1>
+        <p class="hero-subtitle" id="heroSubtitle">松岚苑坐落于青岚湖南岸，面向渴望暂别喧嚣的独居者，四季恒温降噪、三餐静默送达，让生活回归不被打扰的秩序。</p>
+        <a href="#spaces" class="btn-primary" id="heroCta">浏览居住空间</a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: Living Spaces, Textured Interiors & 2.8m Sealed Wall Void -->
+    <section class="section section-spaces" id="spaces" data-act="2">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="spacesHeading">为长久安顿而设计的起居细节</h2>
+          <p class="section-intro" id="spacesIntro">全园三层共设一百二十八间独立居所，围绕低感官刺激原则建造，减少不必要的外界接触与声光干扰，帮助住户在数周内适应完全规律的独处节奏。</p>
+        </div>
+
+        <div class="room-tabs" role="tablist" aria-label="选择户型空间">
+          <button type="button" class="room-tab is-active" role="tab" aria-selected="true" data-room="morning">晨光单人间</button>
+          <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="corridor">临水套房与静音走廊</button>
+          <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="room304">304 静思间</button>
+        </div>
+
+        <div class="room-stage">
+          <div class="room-visual">
+            <figure class="room-figure">
+              <div class="room-photo-frame">
+                <img src="assets/room-morning.jpg" alt="晨光单人间实景" id="roomPhoto" class="room-photo">
+              </div>
+              <figcaption class="room-caption" id="roomCaption">二层南向 · 建筑面积 42 平方米 · 全景密封落地窗与东侧检修夹层</figcaption>
+            </figure>
+            <div class="room-overview">
+              <h3 class="room-name" id="roomName">晨光单人间（二层）</h3>
+              <p class="room-summary" id="roomSummary">浅灰石灰岩墙面与原木地板构筑出温和的日间光线，所有家居边角均做圆弧收口，适合初次入住的独居者逐步卸下外界疲惫。</p>
+            </div>
+          </div>
+
+          <div class="blueprint-panel">
+            <div class="blueprint-header">
+              <h3 class="blueprint-title">建筑结构与尺寸核查图</h3>
+              <p class="blueprint-hint">点选标注点查看细节，留意东侧墙体预留夹层尺寸</p>
+            </div>
+
+            <div class="blueprint-canvas" id="blueprintCanvas">
+              <svg viewBox="0 0 360 230" class="blueprint-svg" role="img" aria-label="房间建筑平面示意图">
+                <rect x="20" y="20" width="320" height="190" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"></rect>
+                <rect x="296" y="20" width="44" height="190" fill="currentColor" opacity="0.09"></rect>
+                <line x1="296" y1="20" x2="296" y2="210" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.55"></line>
+                <line x1="60" y1="20" x2="270" y2="20" stroke="currentColor" stroke-width="4" opacity="0.85"></line>
+                <line x1="20" y1="128" x2="122" y2="128" stroke="currentColor" stroke-width="1.2" opacity="0.45"></line>
+                <line x1="122" y1="128" x2="122" y2="210" stroke="currentColor" stroke-width="1.2" opacity="0.45"></line>
+                <rect x="154" y="64" width="120" height="78" rx="2" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.42"></rect>
+                <rect x="164" y="74" width="28" height="22" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"></rect>
+                <rect x="164" y="108" width="28" height="22" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"></rect>
+                <line x1="240" y1="210" x2="288" y2="210" stroke="var(--bg-spaces)" stroke-width="3"></line>
+                <path d="M240 210 A48 48 0 0 1 288 162" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"></path>
+                <rect x="172" y="205" width="24" height="8" fill="currentColor" opacity="0.5"></rect>
+                <text x="165" y="48" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.58">湖景密封立面</text>
+                <text x="70" y="196" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.58">无镜洗浴区</text>
+                <text x="214" y="108" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.58">卧榻区</text>
+                <text x="266" y="176" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.58">玄关门</text>
+                <text x="318" y="128" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.58" transform="rotate(90 318 128)">封闭夹层 2.8m</text>
+              </svg>
+              <div class="hotspot-layer" id="hotspotLayer"></div>
+            </div>
+
+            <div class="hotspot-detail" id="hotspotDetail" aria-live="polite">
+              <div class="hotspot-detail-meta" id="hotspotMeta">结构标注 1 / 5</div>
+              <h3 class="hotspot-detail-title" id="hotspotTitle">全景密封落地窗</h3>
+              <p class="hotspot-detail-body" id="hotspotBody">采用三层夹胶防撞玻璃，全扇不可外推开启。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="facility-ledger">
+          <div class="ledger-row">
+            <h3 class="ledger-term">南岸私人栈桥</h3>
+            <p class="ledger-desc">白石栈桥延伸入青岚湖十八米。即使深冬全湖封冻，栈桥东端仍常年保持一处直径两米的未冻圆水，散步时请勿弯腰凝视水面之下。</p>
+          </div>
+          <div class="ledger-row">
+            <h3 class="ledger-term">全园静音电梯</h3>
+            <p class="ledger-desc">仅向住户开放一至三层起居区。操作面板保留地下一层按钮，专供凌晨四点旧物清运使用；若轿厢无人按动自行下行，请面朝角落站立，切勿透过门缝张望。</p>
+          </div>
+          <div class="ledger-row">
+            <h3 class="ledger-term">自然通讯静默带</h3>
+            <p class="ledger-desc">湖区峡谷地形屏蔽全部民用通讯基站，入住满七天后手机将永久维持无服务状态。客服部会每月代为向家属寄出统一手写平安信。</p>
+          </div>
+          <div class="ledger-row">
+            <h3 class="ledger-term">恒定席位制度</h3>
+            <p class="ledger-desc">全园核定床位恒定为一百二十八席，常年保持满员。每当新访客在线确认入住意向，系统将于次日凌晨四点自动完成一名旧住户的“安顿毕业交接”。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 (NEW): Hydrographic Lakebed Sonar Survey -->
+    <section class="section section-sonar" id="sonar" data-act="3">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="sonarHeading">青岚湖南岸水文与湖底声呐测绘</h2>
+          <p class="section-intro">为确保临水建筑地基稳固，环保监测站定期沿南岸栈桥执行多波束湖底扫测。拖动下方测深探头滑块，可查看距离岸线不同位置的水深与湖底地貌。</p>
+        </div>
+
+        <div class="sonar-console">
+          <div class="sonar-screen-wrap">
+            <canvas id="sonarCanvas" width="960" height="420" aria-label="青岚湖湖底声呐剖面测绘图"></canvas>
+          </div>
+          <div class="sonar-controls">
+            <div class="sonar-slider-row">
+              <label for="sonarRange" class="sonar-label">声呐探头距岸线距离：<span id="sonarDistVal" class="tabular-num">6.0 米</span></label>
+              <input type="range" id="sonarRange" min="0" max="100" value="18" class="sonar-slider">
+            </div>
+            <div class="sonar-readout-grid">
+              <div class="sonar-stat">
+                <span class="sonar-stat-label">实时测得水深</span>
+                <strong id="sonarDepthVal" class="tabular-num">3.4 米</strong>
+              </div>
+              <div class="sonar-stat">
+                <span class="sonar-stat-label">水温读数</span>
+                <strong id="sonarTempVal" class="tabular-num">12.1 °C</strong>
+              </div>
+              <div class="sonar-stat">
+                <span class="sonar-stat-label">异常回波评估</span>
+                <strong id="sonarEchoVal" class="tabular-num">正常泥沙湖床</strong>
+              </div>
+            </div>
+            <p class="sonar-note" id="sonarNote">近岸水域平缓清澈，适宜傍晚沿白石步道静步。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Cohesive Zero-Repeat Documentary Film Gallery -->
+    <section class="section section-gallery" id="gallery" data-act="4">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="galleryHeading">四季社区影集与暗房影像留档</h2>
+          <p class="section-intro">以下影像档案由物业部、工程热成像巡检及旧档室于 2024 至 2026 年间留存。部分暗部细节可点击下方光学工具提高曝光或放大核查。</p>
+        </div>
+
+        <div class="gallery-stage">
+          <div class="film-viewer">
+            <div class="film-frame">
+              <canvas id="galleryCanvas" width="960" height="600" aria-label="松岚苑暗房影像档案"></canvas>
+            </div>
+
+            <div class="film-controls">
+              <div class="film-meta">
+                <span class="film-date tabular-num" id="filmDate">2024.04.12 · 编号 SL-01</span>
+                <h3 class="film-title" id="filmTitle">晨雾中的南岸白石码头</h3>
+              </div>
+              <div class="film-tools">
+                <button type="button" class="tool-toggle" id="filmEnhanceBtn" aria-pressed="false">提高暗部曝光 / 局部核查</button>
+              </div>
+            </div>
+
+            <p class="film-caption" id="filmCaption">清晨六时三十分摄于南岸栈桥，水面平静无波。</p>
+            <p class="film-anomaly" id="filmAnomaly" hidden></p>
+          </div>
+
+          <div class="film-strip" role="tablist" aria-label="选择社区影像档案" id="filmStrip">
+            <button type="button" class="strip-item is-active" role="tab" aria-selected="true" data-photo="0">
+              <span class="strip-num">01</span>
+              <span class="strip-name">南岸晨雾实拍远景</span>
+            </button>
+            <button type="button" class="strip-item" role="tab" aria-selected="false" data-photo="1">
+              <span class="strip-num">02</span>
+              <span class="strip-name">东侧 2.8m 墙体热成像</span>
+            </button>
+            <button type="button" class="strip-item" role="tab" aria-selected="false" data-photo="2">
+              <span class="strip-num">03</span>
+              <span class="strip-name">304 室深夜门缝原片</span>
+            </button>
+            <button type="button" class="strip-item" role="tab" aria-selected="false" data-photo="3">
+              <span class="strip-num">04</span>
+              <span class="strip-name">三层雨夜密封玻璃外侧</span>
+            </button>
+            <button type="button" class="strip-item" role="tab" aria-selected="false" data-photo="4">
+              <span class="strip-num">05</span>
+              <span class="strip-name">被划毁面部的旧拍立得</span>
+            </button>
+            <button type="button" class="strip-item" role="tab" aria-selected="false" data-photo="5">
+              <span class="strip-num">06</span>
+              <span class="strip-name">B1 电梯失联瞬间抓拍</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: Acoustic Sound Lab (5 Stereo Tapes + Wall Heartbeats) -->
+    <section class="section section-acoustics" id="acoustics" data-act="5">
+      <div class="container">
+        <div class="section-header">
+          <h2>全园夜间声学降噪实测</h2>
+          <p class="section-intro">以下保留了五段由吊顶拾音器与墙体接触式麦克风录制的现场样本。建议佩戴双耳耳机播放，以听清声源移动方向。</p>
+        </div>
+
+        <div class="acoustic-console">
+          <div class="tape-list" role="tablist" aria-label="选择声学样本" id="tapeList">
+            <button type="button" class="tape-row is-active" role="tab" aria-selected="true" data-tape="0">
+              <span class="tape-time tabular-num">20:00</span>
+              <span class="tape-name">湖畔晚风与林间虫鸣</span>
+              <span class="tape-db tabular-num">22 dB</span>
+            </button>
+            <button type="button" class="tape-row" role="tab" aria-selected="false" data-tape="1">
+              <span class="tape-time tabular-num">00:45</span>
+              <span class="tape-name">三楼走廊声学底噪测试</span>
+              <span class="tape-db tabular-num">18 dB</span>
+            </button>
+            <button type="button" class="tape-row" role="tab" aria-selected="false" data-tape="2">
+              <span class="tape-time tabular-num">02:30</span>
+              <span class="tape-name">304 室门内拾音（异常留档）</span>
+              <span class="tape-db tabular-num">峰值 74 dB</span>
+            </button>
+            <button type="button" class="tape-row" role="tab" aria-selected="false" data-tape="3">
+              <span class="tape-time tabular-num">03:52</span>
+              <span class="tape-name">未授权走廊广播拦截录音</span>
+              <span class="tape-db tabular-num">已封存</span>
+            </button>
+            <button type="button" class="tape-row" role="tab" aria-selected="false" data-tape="4">
+              <span class="tape-time tabular-num">04:08</span>
+              <span class="tape-name">东侧 2.8m 夹层贴墙接触拾音</span>
+              <span class="tape-db tabular-num">低频搏动</span>
+            </button>
+          </div>
+
+          <div class="scope-panel">
+            <div class="scope-head">
+              <div>
+                <h3 class="scope-title" id="tapeTitle">样本 01 · 湖畔晚风与林间虫鸣</h3>
+                <p class="scope-desc" id="tapeDesc">标准日间及晚间降噪基线样本，窗外微风经三层夹胶玻璃过滤后仅余柔和低频。</p>
+              </div>
+              <button type="button" class="btn-primary btn-play-tape" id="playTapeBtn">播放此段拾音</button>
+            </div>
+
+            <div class="scope-canvas-wrap">
+              <canvas id="oscilloscopeCanvas" width="760" height="170" aria-label="实时音频波形示波器"></canvas>
+            </div>
+
+            <div class="tape-transcript" id="tapeTranscript" aria-live="polite">
+              <p class="transcript-line">准备就绪。点击上方按钮开始监听当前拾音通道。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: Live Infrared Night-Vision CCTV (4 Distinct Feeds!) -->
+    <section class="section section-cctv" id="cctv" data-act="6">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="cctvHeading">透明安防 · 四路红外监控实况</h2>
+          <p class="section-intro">为消除独居访客的夜间顾虑，松岚苑向在线预约者开放四路公共区域与空置样板间的实时红外夜视画面。您可以随时轮询切换机位。</p>
+        </div>
+
+        <div class="cctv-console">
+          <div class="cctv-screen-wrap">
+            <canvas id="cctvCanvas" width="960" height="540" aria-label="实时夜视红外监控画面"></canvas>
+            <div class="cctv-overlay-bar">
+              <span id="cctvCamLabel" class="tabular-num">CAM-01 · 南岸码头东端</span>
+              <span id="cctvStatusLabel" class="tabular-num">红外夜视 · 信号正常</span>
+            </div>
+          </div>
+
+          <div class="cctv-controls">
+            <div class="cctv-switcher" role="tablist" aria-label="切换监控机位">
+              <button type="button" class="cam-btn is-active" role="tab" aria-selected="true" data-cam="0">
+                <span class="cam-id">CAM-01</span>
+                <span class="cam-name">南岸湖面码头</span>
+              </button>
+              <button type="button" class="cam-btn" role="tab" aria-selected="false" data-cam="1">
+                <span class="cam-id">CAM-02</span>
+                <span class="cam-name">三楼东段走廊</span>
+              </button>
+              <button type="button" class="cam-btn" role="tab" aria-selected="false" data-cam="2">
+                <span class="cam-id">CAM-03</span>
+                <span class="cam-name">304 室（空置）</span>
+              </button>
+              <button type="button" class="cam-btn cam-btn-restricted" role="tab" aria-selected="false" data-cam="3">
+                <span class="cam-id">CAM-04</span>
+                <span class="cam-name">地下夹层 B1</span>
+              </button>
+            </div>
+            <p class="cctv-log-line" id="cctvLogLine" aria-live="polite">当前画面无异常移动目标。建议在四路机位间反复轮询核查三楼走廊与 304 室动静。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 (NEW): Corporate Timeline vs. Retracted Local News Clippings -->
+    <section class="section section-history" id="history" data-act="7">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="historyHeading">社区建设沿革与过往公开报道</h2>
+          <p class="section-intro">松岚苑自筹建以来始终秉持低密度、高私密的静养理念。点击每段沿革下方的按钮，可核查同期的原始地方档案。</p>
+        </div>
+
+        <div class="history-list">
+          <article class="history-card" data-clip="0">
+            <div class="history-year tabular-num">2018.06</div>
+            <div class="history-content">
+              <h3>青岚湖南岸 17 号旧址收购与焕新改造</h3>
+              <p class="history-pr">集团选址背山面水的绝佳生态湾区，保留原有稳固地基并升级全套静音恒温建筑结构。</p>
+              <button type="button" class="peel-btn" data-target="clip-0" aria-expanded="false">撕开公关覆盖层，查看原始档</button>
+              <div class="clipping-paper" id="clip-0" hidden>
+                <p class="clipping-source">《青岚地方志补遗 · 1987》复印件（已封存）</p>
+                <p>南岸 17 号原为第三精神静养院旧址。1986 年冬发生集体失踪案后封院，地下储物层与东侧加厚隔墙在翻建图纸中被抹去，施工队曾报告墙体内侧残留数十道成年人身高高度的指甲抓痕。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="history-card" data-clip="1">
+            <div class="history-year tabular-num">2022.09</div>
+            <div class="history-content">
+              <h3>社区获评年度“零投诉静谧居住示范点”</h3>
+              <p class="history-pr">全年实现零物业纠纷、零噪音投诉，入住满一年的住户续签率达到惊人的 100%。</p>
+              <button type="button" class="peel-btn" data-target="clip-1" aria-expanded="false">撕开公关覆盖层，查看被撤稿件</button>
+              <div class="clipping-paper" id="clip-1" hidden>
+                <p class="clipping-source">《青岚晚报》2022.09.14 第 7 版（刊出三小时后全网下架）</p>
+                <p>连续十四个月内，已有九名独居白领及退休教师在入住“松岚苑”后与亲友彻底断联。家属前往南岸 17 号寻人时，值班室均出示了字迹极其工整、甚至连标点间距都完全一致的“自愿断绝联系声明书”。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="history-card" data-clip="2">
+            <div class="history-year tabular-num">2024.11</div>
+            <div class="history-content">
+              <h3>三层东端 304 室完成无干扰静养升级</h3>
+              <p class="history-pr">全面更换三层夹胶玻璃与无反光石材饰面，取消冗余呼叫铃与传统门镜，实现极致安宁。</p>
+              <button type="button" class="peel-btn" data-target="clip-2" aria-expanded="false">撕开公关覆盖层，查看内部事故单</button>
+              <div class="clipping-paper" id="clip-2" hidden>
+                <p class="clipping-source">工程维修单 #2024-1109（机密）</p>
+                <p>304 室当月连续三任住户均在凌晨 02:30 疯狂按响床头呼叫键，称“门外有另一个自己正在用递餐口往里看”。已遵照管委会要求剪断呼叫键铜线，保留指示灯亮起以维持住户心理安定。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 (NEW): Runaway Silent Elevator 3F -> B1 -> B4 -->
+    <section class="section section-elevator" id="elevator" data-act="8">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="elevatorHeading" class="hallucinate-target" data-ghost="电梯正在独自下行">静音独立电梯 · 楼层导览模拟</h2>
+          <p class="section-intro">松岚苑配备静音无感直梯，仅向住户开放一至三层。点击下方楼层键可预览各层设施，请勿擅自按动地下一层维护键。</p>
+        </div>
+
+        <div class="elevator-console">
+          <div class="elevator-screen-wrap">
+            <canvas id="elevatorCanvas" width="760" height="440" aria-label="静音电梯轿厢实况画面"></canvas>
+          </div>
+
+          <div class="elevator-keypad">
+            <div class="elevator-led-box">
+              <span class="elevator-led-label">当前停靠楼层</span>
+              <strong class="elevator-led-val tabular-num" id="elevatorFloorLed">3F</strong>
+            </div>
+
+            <div class="elevator-buttons" role="group" aria-label="电梯楼层按键">
+              <button type="button" class="elev-btn is-active" data-floor="3F">3F · 静思居所</button>
+              <button type="button" class="elev-btn" data-floor="2F">2F · 阅览与单人间</button>
+              <button type="button" class="elev-btn" data-floor="1F">1F · 大厅与南岸栈桥</button>
+              <button type="button" class="elev-btn elev-btn-danger" data-floor="B1">B1 · 封闭维护层（禁入）</button>
+              <button type="button" class="elev-btn elev-btn-alarm" id="elevAlarmBtn">紧急呼叫按钮</button>
+            </div>
+
+            <p class="elevator-status" id="elevatorStatus" aria-live="polite">轿厢静止于三层东端，门缝无异常声响。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9: 6 Redacted Case Files + Lin's Final Unsent Chat Drafts -->
+    <section class="section section-archives" id="archives" data-act="9">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="archivesHeading">住户手记与值班室归档卷宗</h2>
+          <p class="section-intro">以下节选自不同入住周期的住户随笔。部分敏感段落已被客服部涂黑处理，点击黑色遮盖条可刮开查看原始笔迹。</p>
+        </div>
+
+        <div class="archive-list">
+          <article class="archive-entry">
+            <div class="archive-meta">
+              <h3 class="archive-name">许先生 · 108 室</h3>
+              <span class="archive-duration">入住第 3 天</span>
+            </div>
+            <p class="archive-quote">刚搬进来前两天睡得很沉，就是昨晚半夜总觉得枕头下面硌着硬东西。今天早上把床垫掀开看，最靠墙的木板缝隙里被人用指甲反复刻了很深的一行字：<button type="button" class="redact-bar" data-reveal="别睡着，昨晚它点名时多算了一个人，就躲在你衣柜里">点击刮开已涂黑原文</button>。</p>
+            <p class="archive-footer-note">客服归档：108 室已更换加厚无缝床架，旧床板已送往锅炉房焚毁。</p>
+          </article>
+
+          <article class="archive-entry">
+            <div class="archive-meta">
+              <h3 class="archive-name">林先生 · 304 室</h3>
+              <span class="archive-duration">入住第 7 天</span>
+            </div>
+            <p class="archive-quote" id="linQuote">环境比宣传图里还要安静。刚来两天手机一直没有信号，管家说湖区基站正在检修。可我昨晚贴着窗玻璃往下看时发现了不对劲：<button type="button" class="redact-bar" data-reveal="半夜有人吊在三楼密封窗外面擦玻璃，脸贴着玻璃朝我笑，脚底下根本没有绳子">点击刮开已涂黑原文</button>。现在已经凌晨两点半，东侧墙里有人在用指甲数数。</p>
+            <p class="archive-footer-note">客服归档：林先生于入住第 19 天主动申请“提前毕业返家”，304 室现已消杀并重新开放。</p>
+          </article>
+
+          <article class="archive-entry">
+            <div class="archive-meta">
+              <h3 class="archive-name">周女士 · 209 室</h3>
+              <span class="archive-duration">入住第 43 天</span>
+            </div>
+            <p class="archive-quote">管家每天替我朗读家里寄来的信，说我眼压太高不适合看字。前天傍晚在走廊隔着磨砂玻璃看见 304 室的林先生，他瘦得像一把干柴，脖子歪成直角冲我笑。可管家说 304 室早空了。更奇怪的是，昨晚我低头洗脸时，在水盆倒影里看见<button type="button" class="redact-bar" data-reveal="水里的我一直死死抬头盯着我笑，牙齿密得数不清，可我当时根本没有张嘴">点击刮开已涂黑原文</button>。</p>
+            <p class="archive-footer-note">客服归档：朗读家信时已按流程跳过家属“已向警方提交失踪人口报案”段落。</p>
+          </article>
+
+          <article class="archive-entry">
+            <div class="archive-meta">
+              <h3 class="archive-name">郑医生 · 301 室</h3>
+              <span class="archive-duration">入住第 112 天</span>
+            </div>
+            <p class="archive-quote">我用卷尺量了房间内径，比建筑图纸少了整整两米八。今晚我把手掌贴在东侧那面空白墙上，墙体不是凉的，大约有三十六度五，而且隔着石膏能摸到非常缓慢的搏动，不止一颗心脏。我试着敲了三下墙面，三秒钟后，墙里面紧贴着我手掌的位置<button type="button" class="redact-bar" data-reveal="缓缓回敲了三下，力道轻得像有人把额头抵在墙内侧轻轻撞击">点击刮开已涂黑原文</button>。</p>
+            <p class="archive-footer-note">值班密注：<button type="button" class="redact-bar" data-reveal="301 室住户郑某因擅自钻探东侧夹层，已于 04:00 移入 2.8 米夹层内部协助恒温维护">点击刮开值班室处理记录</button>。</p>
+          </article>
+
+          <article class="archive-entry">
+            <div class="archive-meta">
+              <h3 class="archive-name">陈老师 · 112 室</h3>
+              <span class="archive-duration">入住第 189 天</span>
+            </div>
+            <p class="archive-quote">以前半夜醒来，我总拼命背诵女儿的名字和原来的门牌号，生怕忘了。现在完全不想了，管家说彻底忘记才算真正安顿下来。昨天中午递餐口打开时，伸进来放餐盘的那只手腕太长了，肘关节在门外根本弯不过来，而且手腕内侧长着一块<button type="button" class="redact-bar" data-reveal="和我一模一样的褐色胎记。它把饭放下后没有立刻缩回去，而是五指摊开摸了摸门内侧的锁芯">点击刮开已涂黑原文</button>。</p>
+            <p class="archive-footer-note">值班密注：112 室替换完成度 100%。原载体已移入地下夹层 B1，新 112 室今日起纳入夜间值班序列。</p>
+          </article>
+
+          <article class="archive-entry archive-entry-final">
+            <div class="archive-meta">
+              <h3 class="archive-name">未署名住户 · 304 室（石膏覆涂下残留字迹）</h3>
+              <span class="archive-duration">入住第 612 天</span>
+            </div>
+            <p class="archive-quote">天快亮了。门外的声音听起来已经和我一模一样。如果你此刻正在屏幕前看到 304 室空置，请立刻停下，<button type="button" class="redact-bar" data-reveal="不要填下面的问卷，不要签收 304 室。现在立刻往上滚回网页顶部看看，整个网页都已经烂掉了">点击刮开最后残留字迹</button>。</p>
+          </article>
+        </div>
+
+        <!-- NEW Interactive Leaked Drafts from Lin's Phone -->
+        <div class="drafts-box" id="draftsBox">
+          <div class="drafts-head">
+            <div>
+              <h3 class="drafts-title">附录 · 304 室林先生手机草稿箱恢复记录</h3>
+              <p class="drafts-sub">因湖区无信号未能发出 · 恢复自 2026 年 10 月 14 日凌晨设备缓存</p>
+            </div>
+            <button type="button" class="tool-toggle" id="nextDraftBtn">读取下一条未发草稿（1 / 6）</button>
+          </div>
+          <div class="drafts-stream" id="draftsStream" aria-live="polite">
+            <div class="draft-bubble">
+              <span class="draft-time tabular-num">02:19 · 收件人：妈</span>
+              <p>妈，这里手机彻底没信号了，消息发不出去我先存在草稿里。要是下周我还没给你打电话，你直接报警报青岚湖南岸 17 号，千万别信他们寄给你的手写信。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 (NEW): Visual Hallucination & Optic Nerve Calibration Test -->
+    <section class="section section-optical" id="mirror-test" data-act="10">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="opticalHeading" class="hallucinate-target" data-ghost="别眨眼 别看屏幕反光">入住前视神经疲劳与幻视校准</h2>
+          <p class="section-intro">长期独居者初入静音环境易产生轻微视幻觉。请点击开始，保持目光死死锁住画面正中央的红点八秒钟，期间不要眨眼，不要低头。</p>
+        </div>
+
+        <div class="optical-console">
+          <div class="optical-canvas-wrap">
+            <canvas id="opticalCanvas" width="960" height="460" aria-label="视神经校准幻视诱发测试画布"></canvas>
+          </div>
+          <div class="optical-bar">
+            <button type="button" class="btn-primary btn-optical" id="startOpticalBtn">开始 8 秒凝视校准</button>
+            <p class="optical-status" id="opticalStatus" aria-live="polite">待校准。点击后请保持双眼紧盯中央红点。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 11: Daily Schedule & 04:17 Survival Rules -->
+    <section class="section section-schedule" id="schedule" data-act="11">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="scheduleHeading">每日作息与不可违背的静养公约</h2>
+          <p class="section-intro">从清晨唤醒到夜间巡查，所有环节均由社区值班系统准点执行。展开底部夜间守则，将决定您今晚能否活过凌晨 02:30。</p>
+        </div>
+
+        <div class="schedule-layout">
+          <div class="schedule-list" role="tablist" aria-label="每日作息时段">
+            <button type="button" class="schedule-row is-active" role="tab" aria-selected="true" data-slot="0700">
+              <span class="schedule-time">07:00</span>
+              <span class="schedule-label">晨间点名与采光唤醒</span>
+            </button>
+            <button type="button" class="schedule-row" role="tab" aria-selected="false" data-slot="1200">
+              <span class="schedule-time">12:00</span>
+              <span class="schedule-label">定制午膳静默送达</span>
+            </button>
+            <button type="button" class="schedule-row" role="tab" aria-selected="false" data-slot="1600">
+              <span class="schedule-time">16:00</span>
+              <span class="schedule-label">湖畔庭院定时散步</span>
+            </button>
+            <button type="button" class="schedule-row" role="tab" aria-selected="false" data-slot="2130">
+              <span class="schedule-time">21:30</span>
+              <span class="schedule-label">全楼熄灯与门锁空转</span>
+            </button>
+
+            <div class="night-slots" id="nightSlots" hidden>
+              <button type="button" class="schedule-row schedule-row-night" role="tab" aria-selected="false" data-slot="0230">
+                <span class="schedule-time">02:30</span>
+                <span class="schedule-label">例行静卧与呼吸核查</span>
+              </button>
+              <button type="button" class="schedule-row schedule-row-night" role="tab" aria-selected="false" data-slot="0400">
+                <span class="schedule-time">04:00</span>
+                <span class="schedule-label">旧物清点与空房重置</span>
+              </button>
+              <button type="button" class="schedule-row schedule-row-night" role="tab" aria-selected="false" data-slot="0417">
+                <span class="schedule-time">04:17</span>
+                <span class="schedule-label">异常应急补充守则（内部流出）</span>
+              </button>
+            </div>
+
+            <button type="button" class="schedule-unlock" id="unlockNightBtn" aria-expanded="false">
+              展开夜间维护与应急守则（23:00 至 05:00）
+            </button>
+          </div>
+
+          <div class="schedule-detail" aria-live="polite">
+            <div class="schedule-detail-head">
+              <span class="schedule-detail-time" id="scheduleDetailTime">07:00</span>
+              <span class="schedule-clock-readout" id="liveClockReadout">社区时钟同步中</span>
+            </div>
+            <h3 class="schedule-detail-title" id="scheduleDetailTitle">晨间点名与采光唤醒</h3>
+            <div class="schedule-detail-body" id="scheduleDetailBody">
+              <p>室内广播会轻声播报今日日期与您的全名。请在三声提示音结束前口头回应“我在”，若三次均未检测到声纹，值班员将使用外侧钥匙进入协助起床。</p>
+            </div>
+            <p class="schedule-detail-note" id="scheduleDetailNote">值班提示：首次入住前三天若觉得广播音色过于熟悉，属于正常声学现象，请勿遮挡吊顶扬声器。</p>
+            <p class="schedule-realtime-line" id="scheduleRealtimeLine"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 12 (NEW): First-Person 3F Dark Corridor Walk Toward Room 304 -->
+    <section class="section section-corridor-walk" id="corridor-walk" data-act="12">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="walkHeading" class="hallucinate-target" data-ghost="身后多了一道脚步声">三层东段走廊 · 步行前往 304 室</h2>
+          <p class="section-intro">熄灯后走廊只保留 8 流明暗琥珀壁灯。沿着长廊一步步走向尽头的 304 室，留意你停下脚步后身后是否还有回声。</p>
+        </div>
+
+        <div class="walk-console">
+          <div class="walk-screen-wrap">
+            <canvas id="corridorWalkCanvas" width="960" height="480" aria-label="三层走廊第一人称步行视角"></canvas>
+          </div>
+          <div class="walk-controls">
+            <div class="walk-btns">
+              <button type="button" class="btn-primary btn-walk-forward" id="walkStepBtn">向前迈出一步（距 304 室 20 米）</button>
+              <button type="button" class="tool-toggle" id="walkLookBackBtn">回头看一眼身后走廊</button>
+            </div>
+            <p class="walk-narration" id="walkNarration" aria-live="polite">你站在三层东段电梯口。远处 304 室门上的黄铜名牌在暗光里微微发亮。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 13: Collapsing Surveillance Fingerprint & Failed Disconnect Quake -->
+    <section class="section section-trace" id="trace" data-act="13">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="traceHeading">访客终端实时特征锁定</h2>
+          <p class="section-intro">松岚苑网页已失去普通展示功能。三层值班室正在实时读取您当前屏幕的浏览节律，并同步覆盖原 304 室住户的个人标识。</p>
+        </div>
+
+        <div class="trace-terminal" id="traceTerminal">
+          <div class="trace-grid">
+            <div class="trace-cell">
+              <span class="trace-k">当前终端时钟</span>
+              <strong class="trace-v tabular-num" id="traceClock">--:--:--</strong>
+            </div>
+            <div class="trace-cell">
+              <span class="trace-k">累计凝视时长</span>
+              <strong class="trace-v tabular-num" id="traceSpent">00 分 00 秒</strong>
+            </div>
+            <div class="trace-cell">
+              <span class="trace-k">屏幕窗口 / 处理器线程</span>
+              <strong class="trace-v tabular-num" id="traceHardware">同步中</strong>
+            </div>
+            <div class="trace-cell">
+              <span class="trace-k">实时指针追踪坐标</span>
+              <strong class="trace-v tabular-num" id="traceCursor">X: 000 · Y: 000</strong>
+            </div>
+            <div class="trace-cell">
+              <span class="trace-k">累计向下深入距离</span>
+              <strong class="trace-v tabular-num" id="traceScrollPx">0 px</strong>
+            </div>
+            <div class="trace-cell">
+              <span class="trace-k">304 室绑定进度</span>
+              <strong class="trace-v tabular-num is-danger" id="traceMatch">94.8% · 即将锁定</strong>
+            </div>
+          </div>
+
+          <div class="trace-actions">
+            <button type="button" class="btn-primary btn-abort" id="abortTraceBtn">尝试强行中断连接</button>
+            <p class="trace-abort-msg" id="traceAbortMsg"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 14 & 15: Collapsing Intake Questionnaire, Receipt & 5-Beat Playable Climax -->
+    <section class="section section-intake" id="intake" data-act="14">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="intakeHeading">独居状态与现实环境核验</h2>
+          <p class="section-intro" id="intakeIntro">在为您最终锁定三层东端 304 室之前，值班系统需要确认您此刻所处的真实环境。请如实作答，不要隐瞒。</p>
+        </div>
+
+        <form class="intake-form" id="intakeForm" novalidate>
+          <fieldset class="intake-block">
+            <legend>现在此时此刻，是一个人待在屏幕前吗？</legend>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="qAlone" value="yes" checked>
+                <span>是的，屋里只有我一个人</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="qAlone" value="otherRoom">
+                <span>屋里还有其他人，但不在我身边</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="qAlone" value="unsure">
+                <span>我不太确定</span>
+              </label>
+            </div>
+            <p class="field-feedback" id="qAloneFeedback"></p>
+          </fieldset>
+
+          <div class="intake-block dare-block">
+            <h3 class="dare-heading">现场环境确认</h3>
+            <p class="dare-prompt">请现在松开滚动条，花五秒钟回头看一眼您身后的房门、窗户或昏暗角落。</p>
+            <div class="dare-controls">
+              <button type="button" class="tool-toggle" id="startDareBtn">我准备好了，开始 5 秒核验</button>
+              <span class="dare-timer tabular-num" id="dareTimer" hidden>05</span>
+            </div>
+            <div class="dare-choices" id="dareChoices" hidden>
+              <button type="button" class="prompt-inline-btn" data-dare="empty">我回头看了，身后什么都没有</button>
+              <button type="button" class="prompt-inline-btn" data-dare="scared">我不敢回头</button>
+            </div>
+            <p class="field-feedback" id="dareFeedback"></p>
+          </div>
+
+          <fieldset class="intake-block">
+            <legend>期望入住静养周期</legend>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="stayDuration" value="3months" checked>
+                <span>短期体验（3 个月）</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="stayDuration" value="1year">
+                <span>年度静养（1 年）</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="stayDuration" value="permanent">
+                <span>长期安顿（不再迁出）</span>
+              </label>
+            </div>
+            <p class="field-feedback" id="durationFeedback"></p>
+          </fieldset>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="visitorName">您的称呼（用于刻制 304 室黄铜铭牌）</label>
+              <input type="text" id="visitorName" name="visitorName" autocomplete="off" placeholder="选填，留空则按 419 号访客登记">
+              <p class="field-feedback" id="nameFeedback"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="emergencyContact">紧急联系人电话</label>
+              <input type="tel" id="emergencyContact" name="emergencyContact" autocomplete="off" placeholder="选填，以便必要时联络亲友">
+              <p class="field-feedback" id="contactFeedback"></p>
+            </div>
+          </div>
+
+          <div class="shuttle-notice">
+            <p class="shuttle-time" id="shuttleTimeLine">预计接驳抵达时段：正在同步您的本地时钟</p>
+            <p class="shuttle-sub">提交后无需提供门牌号，社区静音接驳车已停在距离您最近的街口。</p>
+          </div>
+
+          <button type="submit" class="btn-primary btn-submit" id="submitVisitBtn">确认签收 304 室</button>
+        </form>
+
+        <div class="receipt-container" id="receiptContainer" hidden>
+          <div class="receipt-sheet">
+            <div class="receipt-top">
+              <div>
+                <h3 class="receipt-title">松岚苑 · 304 室正式入住核验回执</h3>
+                <p class="receipt-subtitle">状态：已签收生效，退住通道与外部通讯已永久关闭</p>
+              </div>
+              <div class="receipt-seal">304 已锁</div>
+            </div>
+
+            <dl class="receipt-facts">
+              <div class="fact-row">
+                <dt>登记住户</dt>
+                <dd id="receiptName">未署名住户 · 第 419 号</dd>
+              </div>
+              <div class="fact-row">
+                <dt>分配房号</dt>
+                <dd>三层东端 · 304 室（原住户已完成清理）</dd>
+              </div>
+              <div class="fact-row">
+                <dt>签收时刻</dt>
+                <dd id="receiptTimestamp">同步中</dd>
+              </div>
+              <div class="fact-row">
+                <dt>终端与停留观测</dt>
+                <dd id="receiptTelemetry">正在写入</dd>
+              </div>
+              <div class="fact-row">
+                <dt>监控与档案调阅</dt>
+                <dd id="receiptCctvStat">已记录</dd>
+              </div>
+              <div class="fact-row">
+                <dt>预计迁出日期</dt>
+                <dd>无（不再迁出）</dd>
+              </div>
+            </dl>
+
+            <div class="receipt-log-section">
+              <h3 class="receipt-log-heading">值班室全程行为日志</h3>
+              <ul class="receipt-log-list" id="receiptLogList" aria-live="polite"></ul>
+            </div>
+
+            <div class="climax-launch-box">
+              <h3 class="climax-launch-title">您的第一个夜晚已经开始</h3>
+              <p class="climax-launch-desc">现在是凌晨 02:30，您已被锁在 304 室内。走廊尽头传来了沉重的脚步声，东侧 2.8 米夹层墙体也在隐隐发烫。记住刚才读过的守则，撑过今晚的四轮试探。</p>
+              <button type="button" class="btn-primary btn-enter-304" id="enter304Btn">进入 304 室（开始凌晨 02:30 四阶段生存实景）</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p class="footer-brand" id="footerBrand">松岚苑湖畔静养社区</p>
+        <p class="footer-address">青岚湖南岸 17 号 · 全年无休 · 仅限社区接驳车单向入园</p>
+      </div>
+      <div class="footer-meta">
+        <p class="occupancy-line">当前在院住户：<span id="occupancyCount" class="tabular-num">128</span> / 128</p>
+        <div class="footer-links">
+          <button type="button" class="text-link" id="openManualBtn">查看 2021 至 2026 住户手册修订记录</button>
+          <button type="button" class="text-link" id="resetExperienceBtn">重置全部体验（还原初始状态）</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Concierge Widget -->
+  <aside class="concierge-widget" id="conciergeWidget" aria-label="值班管家咨询">
+    <div class="concierge-whisper" id="conciergeWhisper" hidden role="status" aria-live="polite">
+      <p id="conciergeWhisperText"></p>
+      <button type="button" class="whisper-close" id="whisperCloseBtn" aria-label="关闭提醒">×</button>
+    </div>
+
+    <div class="concierge-drawer" id="conciergeDrawer" hidden>
+      <div class="concierge-drawer-head">
+        <div>
+          <h3 class="concierge-title">松岚苑值班管家</h3>
+          <p class="concierge-status" id="conciergeStatus">全时值守 · 平均响应 2 秒</p>
+        </div>
+        <button type="button" class="drawer-close" id="closeConciergeBtn" aria-label="收起管家对话">收起</button>
+      </div>
+      <div class="concierge-messages" id="conciergeMessages" aria-live="polite"></div>
+      <div class="concierge-prompts" id="conciergePrompts" aria-label="可选咨询问题"></div>
+    </div>
+
+    <button type="button" class="concierge-trigger" id="conciergeTrigger" aria-expanded="false" aria-controls="conciergeDrawer">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 5.5C4 4.67 4.67 4 5.5 4H14.5C15.33 4 16 4.67 16 5.5V12.5C16 13.33 15.33 14 14.5 14H8.5L5 16.5V14H5.5C4.67 14 4 13.33 4 12.5V5.5Z"></path>
+      </svg>
+      <span id="conciergeTriggerLabel">值班管家</span>
+    </button>
+  </aside>
+
+  <!-- Handbook Revision Modal -->
+  <div class="modal-backdrop" id="manualModal" hidden role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="manualModalTitle">住户手册历次修订记录</h2>
+        <button type="button" class="drawer-close" id="closeManualBtn" aria-label="关闭窗口">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="revision-item">
+          <p class="revision-date">2021 年 04 月 · 第一版</p>
+          <p>社区正式启用。住户可自由经南门离园，各楼层均配有全景阳台与常规洗漱镜面。</p>
+        </div>
+        <div class="revision-item">
+          <p class="revision-date">2022 年 10 月 · 第三版修订</p>
+          <p>因多位住户声称深夜听见湖面传来亲人呼唤，遂将全部窗扇封死为三层夹胶玻璃，并在东侧增建两米八宽封闭检修夹层。</p>
+        </div>
+        <div class="revision-item">
+          <p class="revision-date">2024 年 02 月 · 第五版修订</p>
+          <p>拆除全楼所有玻璃镜面；房门内侧把手加装 21:30 单向空转机制；剪断 304 室床头应急呼叫铜线。</p>
+        </div>
+        <div class="revision-item revision-item-latest">
+          <p class="revision-date">2026 年 11 月 · 现行版</p>
+          <p>启用线上网页自主适配预登记。访客打开页面起即实时测定其视线停顿与心率节律；全园恒定保持 128 席，新访客签收后，旧载体将于次日 04:00 移入地下夹层 B1。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 12: PLAYABLE 4-BEAT FULLSCREEN 02:30 ROOM 304 CLIMAX -->
+  <div class="climax-overlay" id="climaxOverlay" hidden role="dialog" aria-modal="true" aria-label="凌晨 02:30 304 室实景体验">
+    <canvas id="climaxCanvas" class="climax-canvas"></canvas>
+
+    <div class="climax-hud">
+      <div class="climax-top-bar">
+        <span class="climax-loc tabular-num" id="climaxClock">ROOM 304 · 02:30:01</span>
+        <div class="climax-top-actions">
+          <button type="button" class="drawer-close climax-closet-check" id="climaxClosetBtn" hidden>回头检查身后衣柜锁扣</button>
+          <button type="button" class="drawer-close climax-exit" id="climaxExitBtn">退出实景</button>
+        </div>
+      </div>
+
+      <div class="climax-bottom-box">
+        <div class="climax-timer-track" id="climaxTimerTrack" hidden>
+          <div class="climax-timer-fill" id="climaxTimerFill"></div>
+        </div>
+        <p class="climax-narration" id="climaxNarration">走廊里的灯光很暗。门外传来极慢的脚步声。</p>
+        <div class="climax-choices" id="climaxChoices"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="visuals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
